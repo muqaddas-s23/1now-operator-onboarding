@@ -1,1 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1Now Operator Onboarding</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f9f9f7;color:#1a1a1a;padding:2rem 1rem}
+.shell{max-width:680px;margin:0 auto}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.logo{font-size:15px;font-weight:500}
+.logo span{color:#1D9E75}
+.progress-row{display:flex;gap:6px;align-items:center}
+.pip{width:28px;height:4px;border-radius:2px;background:#e0e0e0;transition:background 0.3s}
+.pip.done{background:#1D9E75}
+.pip.active{background:#5DCAA5}
+.week-nav{display:flex;gap:0;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.day-btn{flex:1;padding:8px 4px;font-size:12px;font-weight:500;text-align:center;cursor:pointer;background:#fff;color:#888;border:none;border-right:1px solid #e0e0e0;transition:background 0.2s,color 0.2s}
+.day-btn:last-child{border-right:none}
+.day-btn.active{background:#E1F5EE;color:#085041}
+.day-btn.done{background:#f5f5f3;color:#888}
+.day-btn .dot{width:6px;height:6px;border-radius:50%;margin:4px auto 0;background:#e0e0e0}
+.day-btn.done .dot{background:#1D9E75}
+.day-btn.active .dot{background:#1D9E75}
+.stage-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;padding:3px 10px;border-radius:8px;margin-bottom:1rem}
+.badge-listing{background:#E1F5EE;color:#085041}
+.badge-booking{background:#E6F1FB;color:#0C447C}
+.badge-payout{background:#FAEEDA;color:#633806}
+.badge-review{background:#EEEDFE;color:#3C3489}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:500;color:#1a1a1a;margin-bottom:4px}
+.card-sub{font-size:13px;color:#666;margin-bottom:1rem;line-height:1.5}
+.step-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.step-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#1a1a1a;line-height:1.5}
+.step-icon{width:20px;height:20px;border-radius:50%;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:12px;color:#888}
+.step-icon.done-icon{background:#E1F5EE;border-color:#5DCAA5;color:#085041}
+.milestone{background:#f5f5f3;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-top:1rem}
+.milestone-icon{font-size:18px;color:#1D9E75}
+.milestone-text{font-size:13px;font-weight:500;color:#1a1a1a}
+.milestone-sub{font-size:12px;color:#666}
+.alert{border-radius:8px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;margin-bottom:1rem;border:1px solid}
+.alert-warn{background:#FAEEDA;border-color:#EF9F27;color:#633806}
+.alert-info{background:#E6F1FB;border-color:#85B7EB;color:#0C447C}
+.alert-success{background:#E1F5EE;border-color:#5DCAA5;color:#085041}
+.alert i{font-size:16px;margin-top:1px;flex-shrink:0}
+.alert-body{font-size:13px;line-height:1.5}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.metric-card{background:#f5f5f3;border-radius:8px;padding:10px 12px}
+.metric-label{font-size:11px;color:#666;margin-bottom:3px}
+.metric-val{font-size:18px;font-weight:500;color:#1a1a1a}
+.metric-note{font-size:11px;color:#666;margin-top:2px}
+.chat-bubble{background:#f5f5f3;border-radius:12px;border:1px solid #e0e0e0;padding:1rem;font-size:13px;line-height:1.6;color:#1a1a1a;font-style:italic}
+.sender{font-size:11px;color:#666;margin-bottom:6px;font-style:normal}
+.checklist{display:flex;flex-direction:column;gap:6px}
+.check-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#1a1a1a;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background 0.15s}
+.check-item:hover{background:#f5f5f3}
+.check-item input{accent-color:#1D9E75;width:15px;height:15px;flex-shrink:0}
+.check-item.checked-item{color:#999;text-decoration:line-through}
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.day-label{font-size:13px;color:#666}
+.nav-btn{font-size:13px;padding:6px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer}
+.nav-btn:disabled{opacity:0.3;cursor:default}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+.action-btn{font-size:13px;padding:6px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer}
+.action-btn:hover{background:#f5f5f3}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top-bar">
+    <div class="logo"><span>1Now</span> Operator Onboarding</div>
+    <div class="progress-row" id="pips"></div>
+  </div>
+  <div class="week-nav" id="weekNav"></div>
+  <div id="content"></div>
+  <div class="nav-btns">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+    <span class="day-label" id="dayLabel"></span>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
+  </div>
+</div>
 
+<script>
+const days=[
+  {label:"Mon",title:"Day 1",stage:"listing",stageLabel:"First listing",badgeClass:"badge-listing",content:()=>`
+    <div class="alert alert-info"><i class="ti ti-info-circle"></i><div class="alert-body">Welcome to 1Now. Today's only job: get your first listing live. Everything else follows from this.</div></div>
+    <div class="card">
+      <div class="card-title">Set up your listing</div>
+      <div class="card-sub">This is your storefront. Operators with complete listings get 3× more bookings in their first 30 days.</div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Add at least 8 photos — exterior, interior, and features</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Write a description that answers: what, where, who it's for</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Set your base price and minimum rental period</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Define availability — block dates you know won't work</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Enable instant booking (recommended for first operators)</label>
+      </div>
+      <div class="milestone"><i class="ti ti-circle-check milestone-icon"></i><div><div class="milestone-text">Listing goes live</div><div class="milestone-sub">You're now visible to renters on 1Now</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Know before your first renter arrives</div>
+      <ul class="step-list">
+        <li class="step-item"><div class="step-icon"><i class="ti ti-file-text" style="font-size:11px"></i></div>Your rental agreement is auto-generated — review it in Settings > Documents</li>
+        <li class="step-item"><div class="step-icon"><i class="ti ti-shield" style="font-size:11px"></i></div>Insurance coverage activates the moment a booking is confirmed</li>
+        <li class="step-item"><div class="step-icon"><i class="ti ti-message" style="font-size:11px"></i></div>Renters message through the app — keep notifications on</li>
+      </ul>
+    </div>`
+  },
+  {label:"Tue",title:"Day 2",stage:"listing",stageLabel:"First listing",badgeClass:"badge-listing",content:()=>`
+    <div class="alert alert-warn"><i class="ti ti-alert-triangle"></i><div class="alert-body">Most first bookings come within 48–72 hours of going live. Your listing needs to be ready for questions today.</div></div>
+    <div class="card">
+      <div class="card-title">Optimise before the first enquiry lands</div>
+      <div class="card-sub">Renters read three things first: price, photos, response time. Make sure all three are working for you.</div>
+      <ul class="step-list">
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Check your listing on mobile — that's where 80% of renters browse</li>
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Set an auto-reply for enquiries so response time shows as "within 1 hour"</li>
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Add a FAQ section — common questions: fuel policy, delivery, pet policy</li>
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Share your listing link with 3 people for honest feedback</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">What a strong listing looks like</div>
+      <div class="chat-bubble"><div class="sender">Example listing description</div>"2023 Sprinter van — seats 6, sleeps 4. Fully kitted: rooftop solar, fridge, running water. Based in Melbourne CBD, delivery available within 50km. Perfect for weekend escapes or long road trips. Fast responses, flexible pickup."</div>
+    </div>`
+  },
+  {label:"Wed",title:"Day 3",stage:"booking",stageLabel:"First booking",badgeClass:"badge-booking",content:()=>`
+    <div class="alert alert-success"><i class="ti ti-confetti"></i><div class="alert-body">Your first booking request has landed — or is about to. Here's exactly how to handle it.</div></div>
+    <div class="card">
+      <div class="card-title">When a booking request comes in</div>
+      <div class="card-sub">You have 24 hours to accept or decline. Declining repeatedly signals low reliability — accept if you can.</div>
+      <ul class="step-list">
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">1</span></div>Review the renter's profile — check ratings, verification status, trip history</li>
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">2</span></div>Confirm the dates don't conflict — then accept</li>
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">3</span></div>Send a personal welcome message within 30 minutes of accepting</li>
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">4</span></div>Share pickup instructions, entry details, and any house rules</li>
+      </ul>
+      <div class="chat-bubble" style="margin-top:1rem"><div class="sender">Your welcome message — template</div>"Hi [name], excited to have you! Here are the details for pickup: [location/instructions]. A few things to know: [fuel policy / pet rule / etc.]. Message me anytime if you have questions. Have a great trip."</div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card"><div class="metric-label">Response target</div><div class="metric-val">&lt; 1hr</div><div class="metric-note">Builds your response badge</div></div>
+      <div class="metric-card"><div class="metric-label">Accept rate goal</div><div class="metric-val">90%+</div><div class="metric-note">Affects search ranking</div></div>
+      <div class="metric-card"><div class="metric-label">Welcome msg</div><div class="metric-val">30 min</div><div class="metric-note">Sets the tone early</div></div>
+    </div>`
+  },
+  {label:"Thu",title:"Day 4",stage:"payout",stageLabel:"First payout",badgeClass:"badge-payout",content:()=>`
+    <div class="alert alert-warn"><i class="ti ti-wallet"></i><div class="alert-body">Payout is released 24 hours after the rental period ends. Make sure your bank details are verified before the rental completes.</div></div>
+    <div class="card">
+      <div class="card-title">How payouts work</div>
+      <div class="card-sub">1Now holds payment during the rental as protection for both sides. Here's the flow:</div>
+      <ul class="step-list">
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">1</span></div>Renter pays at booking — funds held by 1Now</li>
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">2</span></div>Rental period ends — 24hr hold begins</li>
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">3</span></div>No disputes raised — payout releases to your bank</li>
+        <li class="step-item"><div class="step-icon"><span style="font-size:11px;font-weight:500">4</span></div>Funds arrive in 2–5 business days depending on your bank</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Before your rental ends today</div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Bank account verified in Payments > Settings</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Tax info submitted (required for payouts over threshold)</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Do a quick condition check on return — photograph before handback</label>
+        <label class="check-item"><input type="checkbox" onchange="tick(this)"> Mark rental as returned in the app to trigger the payout clock</label>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card"><div class="metric-label">Platform fee</div><div class="metric-val">~15%</div><div class="metric-note">Deducted from gross</div></div>
+      <div class="metric-card"><div class="metric-label">Payout hold</div><div class="metric-val">24 hrs</div><div class="metric-note">After rental ends</div></div>
+      <div class="metric-card"><div class="metric-label">Bank transfer</div><div class="metric-val">2–5 days</div><div class="metric-note">Varies by bank</div></div>
+    </div>`
+  },
+  {label:"Fri",title:"Day 5",stage:"review",stageLabel:"First review",badgeClass:"badge-review",content:()=>`
+    <div class="alert alert-success"><i class="ti ti-star"></i><div class="alert-body">Your first review is your most important one. Everything you did this week has been building to this moment.</div></div>
+    <div class="card">
+      <div class="card-title">How the review system works</div>
+      <div class="card-sub">Both sides review within 14 days of the rental ending. Reviews are mutual and visible — yours of them, theirs of you.</div>
+      <ul class="step-list">
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Leave your review of the renter first — it prompts them to leave theirs</li>
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Be specific and honest — generic reviews get ignored</li>
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>If there's a dispute, raise it before leaving a review</li>
+        <li class="step-item"><div class="step-icon done-icon"><i class="ti ti-check" style="font-size:10px"></i></div>Respond publicly to every review — even good ones</li>
+      </ul>
+      <div class="chat-bubble" style="margin-top:1rem"><div class="sender">Your review of the renter — template</div>"[Name] was a great renter — returned on time, communicated clearly, and left everything in excellent condition. Would happily host them again."</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Week 1 complete — where you stand</div>
+      <div class="metrics-row" style="margin-bottom:0">
+        <div class="metric-card"><div class="metric-label">Listing live</div><div class="metric-val" style="color:#1D9E75">Done</div></div>
+        <div class="metric-card"><div class="metric-label">First booking</div><div class="metric-val" style="color:#1D9E75">Done</div></div>
+        <div class="metric-card"><div class="metric-label">First payout</div><div class="metric-val" style="color:#BA7517">Pending</div></div>
+      </div>
+      <div class="milestone" style="margin-top:1rem"><i class="ti ti-trophy milestone-icon"></i><div><div class="milestone-text">You're officially an active 1Now operator</div><div class="milestone-sub">Keep your response rate high and reviews will follow</div></div></div>
+    </div>`
+  }
+];
+
+let current=0;
+
+function tick(el){
+  const label=el.closest('.check-item');
+  if(el.checked) label.classList.add('checked-item');
+  else label.classList.remove('checked-item');
+}
+
+function render(){
+  const d=days[current];
+  document.getElementById('content').innerHTML=`
+    <div class="stage-badge ${d.badgeClass}"><i class="ti ti-flag-3" style="font-size:12px"></i> ${d.stageLabel}</div>
+    ${d.content()}
+  `;
+  document.getElementById('dayLabel').textContent=`${d.title} of 5`;
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('nextBtn').disabled=current===days.length-1;
+  const nav=document.getElementById('weekNav');
+  nav.innerHTML=days.map((day,i)=>`
+    <button class="day-btn ${i===current?'active':i<current?'done':''}" onclick="goTo(${i})">
+      ${day.label}<div class="dot"></div>
+    </button>`).join('');
+  const pips=document.getElementById('pips');
+  pips.innerHTML=days.map((_,i)=>`<div class="pip ${i<current?'done':i===current?'active':''}"></div>`).join('');
+}
+
+function navigate(dir){
+  current=Math.max(0,Math.min(days.length-1,current+dir));
+  render();
+}
+
+function goTo(i){
+  current=i;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
